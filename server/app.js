@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { connectDB } from './config/database.js';
-import groceryRoutes from './routes/groceryRoutes.js';
+import groceryRoutes from './routes/grocery.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;

@@ -16,7 +16,8 @@ function GroceryItem({ grocery, onDelete }) {
 
   const handleDelete = () => {
     if (onDelete) {
-      onDelete(grocery._id);
+      // Delete the entire grocery list (since each list currently has one item)
+      onDelete(grocery.listId);
     }
   };
 

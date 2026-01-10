@@ -1,13 +1,11 @@
-import { MongoClient } from "mongodb";
+import mongoose from "mongoose";
 import "dotenv/config";
-
-const client = new MongoClient(process.env.MONGODB_URI);
-let db;
 
 async function connectDB() {
     try {
-        await client.connect();
-        db = client.db("grocery-tracker");
+        await mongoose.connect(process.env.MONGODB_URI, {
+            dbName: "grocery-tracker"
+        });
         console.log("Connected to MongoDB");
     } catch (error) {
         console.error("Error connecting to MongoDB:", error);
@@ -16,10 +14,10 @@ async function connectDB() {
 }
 
 function getDB() {
-    if (!db) {
+    if (mongoose.connection.readyState !== 1) {
         throw new Error("Database not initialized. Call connectDB first.");
     }
-    return db;
+    return mongoose.connection.db;
 }
 
 export { connectDB, getDB };

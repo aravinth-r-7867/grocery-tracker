@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function AddGroceryForm({ onAdd }) {
+function AddGroceryForm({ onAdd, isHistoryOpen }) {
   const [name, setName] = useState('');
   const [quantity, setQuantity] = useState('');
   const [unit, setUnit] = useState('pcs');
@@ -34,13 +34,16 @@ function AddGroceryForm({ onAdd }) {
   };
 
   if (!isExpanded) {
+    // Hide FAB button when history is open
+    if (isHistoryOpen) return null;
+    
     return (
       <div className="add-grocery-form">
         <button 
           className="fab-button" 
           onClick={() => setIsExpanded(true)}
-          aria-label="Add grocery item"
-          title="Add item"
+          aria-label="Create new list"
+          title="Create new list"
         >
           +
         </button>
@@ -50,9 +53,12 @@ function AddGroceryForm({ onAdd }) {
 
   return (
     <div className="add-grocery-form">
+      <div className="form-overlay" onClick={handleClose}></div>
       <form className="form-expanded" onSubmit={handleSubmit}>
         <div className="form-header">
-          <h2 className="form-title">Add Grocery Item</h2>
+          <h2 className="form-title">
+            Create New List
+          </h2>
           <button 
             type="button" 
             className="close-btn" 
@@ -66,7 +72,7 @@ function AddGroceryForm({ onAdd }) {
         <div className="form-group">
           <input
             type="text"
-            placeholder="Item name (e.g., Milk)"
+            placeholder="First item name (e.g., Milk)"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -82,7 +88,8 @@ function AddGroceryForm({ onAdd }) {
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
             required
-            min="1"
+            min="0.1"
+            step="0.1"
             className="form-input qty-input"
           />
           <select
@@ -99,7 +106,7 @@ function AddGroceryForm({ onAdd }) {
         </div>
         
         <button type="submit" className="submit-btn" disabled={isSubmitting}>
-          {isSubmitting ? 'Adding...' : 'Add Item'}
+          {isSubmitting ? 'Creating...' : 'Create List'}
         </button>
       </form>
     </div>

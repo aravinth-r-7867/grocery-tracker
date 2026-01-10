@@ -1,36 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Google Keep Color Palette */
-  --bg-main: #fafafa;
-  --bg-secondary: #ffffff;
-  --text-primary: #202124;
-  --text-secondary: #5f6368;
-  --text-muted: #80868b;
+  /* Dark Theme Palette - Minimal Colors */
+  --bg-main: #0B0E14; /* Deep dark blue-black */
+  --bg-secondary: #1a1f2b; /* Slightly lighter for inputs/modals */
+  --bg-gradient: linear-gradient(135deg, #0B0E14 0%, #151a26 100%);
   
-  /* Card Colors - Google Keep inspired pastels */
-  --card-yellow: #fff475;
-  --card-red: #f28b82;
-  --card-orange: #fbbc04;
-  --card-green: #ccff90;
-  --card-teal: #a7ffeb;
-  --card-blue: #cbf0f8;
-  --card-purple: #d7aefb;
-  --card-pink: #fdcfe8;
-  --card-brown: #e6c9a8;
-  --card-gray: #e8eaed;
+  /* Card Surface - Glass/Dark look */
+  --card-bg: #1E2330;
+  --card-hover: #262c3c;
+  --card-border: rgba(255, 255, 255, 0.05);
   
-  /* Accent Colors */
-  --accent-yellow: #fbbc04;
-  --accent-hover: #f9ab00;
+  /* Typography */
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
   
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
-  --shadow-md: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
-  --shadow-lg: 0 2px 6px 2px rgba(60, 64, 67, 0.15), 0 8px 24px 4px rgba(60, 64, 67, 0.15);
+  /* Accents */
+  --accent-color: #3B82F6; /* Standard Blue */
+  --accent-glow: rgba(59, 130, 246, 0.5);
+  --success-color: #10B981;
+  --danger-color: #EF4444;
   
-  /* Font */
-  --font-sans: 'Google Sans', 'Roboto', system-ui, -apple-system, sans-serif;
+  /* Spacing & Shadows */
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.15);
+  
+  --font-main: 'Outfit', system-ui, -apple-system, sans-serif;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --radius-sm: 8px;
 }
 
 * {
@@ -40,266 +39,418 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-main);
   background-color: var(--bg-main);
+  background-image: radial-gradient(circle at 50% 0%, #1c2638 0%, #0B0E14 70%);
   color: var(--text-primary);
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 600px; /* narrowed for mobile-app feel */
   margin: 0 auto;
-  padding: 1.5rem;
-  min-height: 100vh;
-  padding-bottom: 100px; /* Space for FAB */
+  padding: 0.5rem 1.5rem;
+  padding-bottom: 120px;
 }
 
 /* Header */
-h1 {
-  font-size: 2rem;
-  font-weight: 500;
-  margin: 0 0 2rem 0;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-h1::before {
-  content: '🛒';
-  font-size: 2.5rem;
-}
-
-/* Grocery List - Masonry Grid */
-.grocery-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
-  margin-bottom: 2rem;
-  animation: fadeIn 0.3s ease-in;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Grocery Item Card */
-.grocery-item {
-  background-color: var(--card-yellow);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-  position: relative;
-  animation: cardAppear 0.3s ease-out;
-}
-
-@keyframes cardAppear {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.grocery-item:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
-.grocery-item.color-yellow { background-color: var(--card-yellow); }
-.grocery-item.color-red { background-color: var(--card-red); }
-.grocery-item.color-orange { background-color: var(--card-orange); }
-.grocery-item.color-green { background-color: var(--card-green); }
-.grocery-item.color-teal { background-color: var(--card-teal); }
-.grocery-item.color-blue { background-color: var(--card-blue); }
-.grocery-item.color-purple { background-color: var(--card-purple); }
-.grocery-item.color-pink { background-color: var(--card-pink); }
-.grocery-item.color-brown { background-color: var(--card-brown); }
-.grocery-item.color-gray { background-color: var(--card-gray); }
-
-.grocery-info {
-  flex: 1;
-}
-
-.grocery-info h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  line-height: 1.4;
-}
-
-.grocery-meta {
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-
-.grocery-actions {
+/* Header */
+.header-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
+  margin: 1rem 0 2.5rem 0;
 }
 
-.grocery-checkbox {
-  width: 1.25rem;
-  height: 1.25rem;
-  cursor: pointer;
-  accent-color: var(--text-primary);
-  border-radius: 2px;
-}
-
-.delete-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0.25rem;
-  font-size: 1.25rem;
-  opacity: 0.6;
-  transition: opacity 0.2s, transform 0.2s;
-  line-height: 1;
-}
-
-.delete-btn:hover {
-  opacity: 1;
-  transform: scale(1.1);
-}
-
-/* Floating Action Button (FAB) */
-.add-grocery-form {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  z-index: 1000;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.fab-button {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: var(--accent-yellow);
-  border: none;
-  box-shadow: var(--shadow-md);
-  cursor: pointer;
+h1.header {
+  font-size: 5vw;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 1rem;
+}
+
+.header-link {
+  background: transparent;
+  border: none;
+  font-size: 5vw;
+  font-weight: 600;
+  color: #c084fc; /* Purple accent to match annotation */
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: all 0.2s;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.5px;
+}
+
+.header-link:hover {
+  color: #d8b4fe;
+  background: rgba(192, 132, 252, 0.1);
+}
+
+/* Grocery List Card - Re-styled as clean list container */
+.grocery-list-card {
+  background: transparent;
+  width: 100%;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+/* Remove old card header styles to match "Tasks" look */
+.grocery-list-card-header {
+  display: none; /* We'll hide the old header to simplify */
+}
+
+.grocery-list-card-items {
+  padding: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ITEM CARD STYLE - Matching the reference image */
+.editable-grocery-item {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.editable-grocery-item:hover {
+  transform: translateY(-2px);
+  background-color: var(--card-hover);
+  box-shadow: var(--shadow-glow);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+/* Circle Checkbox */
+.custom-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.custom-checkbox:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* Item Content */
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.item-info .item-name {
+  font-size: 1.1rem;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
-.fab-button:hover {
-  background-color: var(--accent-hover);
-  box-shadow: var(--shadow-lg);
-  transform: scale(1.05);
+.item-info .item-quantity {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
-.fab-button:active {
-  transform: scale(0.95);
+/* Action Buttons - Minimal/Hidden until hover */
+.item-actions {
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0.4;
+  transition: opacity 0.2s;
 }
 
-.form-expanded {
-  width: 90vw;
-  max-width: 500px;
+.editable-grocery-item:hover .item-actions {
+  opacity: 1;
+}
+
+.edit-btn, .delete-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edit-btn:hover {
+  background: var(--bg-secondary);
+  color: var(--accent-color);
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+}
+
+/* EDIT FORM - Dark Mode */
+.editable-grocery-item.editing {
   background-color: var(--bg-secondary);
-  border-radius: 8px;
-  padding: 1.5rem;
-  box-shadow: var(--shadow-lg);
-  animation: expandForm 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 1rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  border: 1px solid var(--accent-color);
+  box-shadow: var(--shadow-glow);
 }
 
-@keyframes expandForm {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.edit-input {
+  background: var(--bg-main);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  width: 100%;
+  font-family: var(--font-main);
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.edit-quantity-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.save-btn {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.save-btn:hover {
+  background: #2563EB;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.5);
+}
+
+.cancel-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--card-border);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.cancel-btn:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--text-primary);
+}
+
+/* ADD ITEM BUTTON - List Bottom */
+.add-item-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--card-border);
+  color: var(--text-muted);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  font-family: var(--font-main);
+}
+
+.add-item-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+/* FAB - Bottom Right Glow Button */
+.add-grocery-form {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+}
+
+.fab-button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--bg-secondary); /* Dark background */
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-primary);
+  font-size: 2.5rem;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5),
+              inset 0 0 0 1px rgba(255,255,255,0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glowing effect inside FAB */
+.fab-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+  opacity: 0.6;
+}
+
+.fab-button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.6),
+              0 0 20px rgba(59, 130, 246, 0.3);
+  border-color: var(--accent-color);
+}
+
+.fab-button:hover::after {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.5) 0%, transparent 80%);
+}
+
+/* MODAL / OVERLAY / FORM EXPANDED */
+.form-expanded {
+  background: #1E2330;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  color: var(--text-primary);
+}
+
+.form-title {
+  color: var(--text-primary);
+}
+
+.form-input, .form-select {
+  background: var(--bg-main);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-primary);
+  height: 64px;
+  padding: 8px 12px;
+}
+
+.submit-btn {
+  background: var(--accent-color);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.submit-btn:hover {
+  background: #2563EB;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+}
+
+
+
+/* Add/Create Form Improvements */
+.form-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+}
+
+/* Update form-expanded to be a proper modal-like popup above the FAB */
+.form-expanded {
+  position: relative;
+  z-index: 100;
+  width: 340px;
+  background: #1E2330;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .form-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .form-title {
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.close-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0.25rem;
   font-size: 1.5rem;
-  color: var(--text-secondary);
-  line-height: 1;
-  transition: color 0.2s;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
 }
 
-.close-btn:hover {
-  color: var(--text-primary);
+/* Override close button for the form */
+.form-header .close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+}
+
+.form-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: none; /* simple highlight */
 }
 
 .form-group {
-  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .form-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.form-input,
-.form-select {
-  width: 100%;
-  padding: 0.75rem;
-  border-radius: 4px;
-  border: 1px solid #dadce0;
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  font-size: 1rem;
-  font-family: var(--font-sans);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.form-input:focus,
-.form-select:focus {
-  outline: none;
-  border-color: var(--accent-yellow);
-  box-shadow: 0 0 0 2px rgba(251, 188, 4, 0.2);
-}
-
-.form-input::placeholder {
-  color: var(--text-muted);
 }
 
 .qty-input {
@@ -307,80 +458,200 @@ h1::before {
 }
 
 .form-select {
-  flex: 1;
+  flex: 0 0 90px;
+  padding: 0.75rem;
+  background: var(--bg-main);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  cursor: pointer;
+  outline: none;
+}
+
+.form-select:focus {
+  border-color: var(--accent-color);
 }
 
 .submit-btn {
   width: 100%;
-  padding: 0.75rem;
-  background-color: var(--accent-yellow);
-  color: var(--text-primary);
-  border: none;
-  border-radius: 4px;
+  padding: 1rem;
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
-  font-family: var(--font-sans);
+  background: var(--accent-color);
+  color: white;
+  margin-top: 0.5rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
 }
 
 .submit-btn:hover {
-  background-color: var(--accent-hover);
-}
-
-.submit-btn:active {
-  transform: scale(0.98);
+  background: #2563EB;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.5);
 }
 
 .submit-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.7;
   cursor: not-allowed;
+  transform: none;
 }
 
-/* Loading/Error/Empty states */
-.status-msg {
-  text-align: center;
+/* Previous Lists Overlay */
+.previous-lists-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 14, 20, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.previous-lists-container {
+  width: 100%;
+  max-width: 800px;
+  animation: slideUp 0.3s ease-out;
+  padding-bottom: 2rem;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.previous-lists-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 1rem 0;
+  background: linear-gradient(to bottom, rgba(11, 14, 20, 1) 80%, rgba(11, 14, 20, 0));
+}
+
+.previous-lists-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.previous-lists-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.previous-list-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.previous-list-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+  background: var(--card-hover);
+}
+
+.previous-list-date {
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text-secondary);
-  margin-top: 3rem;
-  font-size: 1.125rem;
-  padding: 2rem;
-  background-color: var(--bg-secondary);
-  border-radius: 8px;
-  box-shadow: var(--shadow-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .grocery-list {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 0.75rem;
-  }
-  
-  h1 {
-    font-size: 1.5rem;
-  }
-  
-  h1::before {
-    font-size: 2rem;
-  }
-  
-  .add-grocery-form {
-    bottom: 1rem;
-    right: 1rem;
-  }
-  
-  .form-expanded {
-    width: calc(100vw - 2rem);
-    padding: 1.25rem;
-  }
+.previous-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-@media (max-width: 480px) {
-  .grocery-list {
-    grid-template-columns: 1fr;
-  }
-  
-  .container {
-    padding: 1rem;
-  }
+.previous-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed rgba(255,255,255,0.05);
 }
+
+.previous-list-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.previous-list-item .item-name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.previous-list-item .item-qty {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  background: rgba(255,255,255,0.05);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.previous-list-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: right;
+  font-weight: 500;
+}
+
+/* Colors for cards */
+.color-yellow { border-top: 4px solid #fbbf24; }
+.color-red { border-top: 4px solid #f87171; }
+.color-orange { border-top: 4px solid #fb923c; }
+.color-green { border-top: 4px solid #4ade80; }
+.color-teal { border-top: 4px solid #2dd4bf; }
+.color-blue { border-top: 4px solid #60a5fa; }
+.color-purple { border-top: 4px solid #c084fc; }
+.color-pink { border-top: 4px solid #f472b6; }
+.color-brown { border-top: 4px solid #a16207; }
+.color-gray { border-top: 4px solid #9ca3af; }
